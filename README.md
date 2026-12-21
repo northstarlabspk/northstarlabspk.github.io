@@ -1,8 +1,8 @@
 # Northstar Labs
 
-Static landing page for Northstar Labs, hosted on GitHub Pages at the domain in `CNAME`. No build step or package installation is required.
+Static website for Northstar Labs, hosted on GitHub Pages at the domain in `CNAME`. No build step or package installation is required.
 
-## Preview locally
+## Local preview
 
 ```sh
 python3 -m http.server 4173 --bind 127.0.0.1
@@ -10,17 +10,27 @@ python3 -m http.server 4173 --bind 127.0.0.1
 
 Open http://127.0.0.1:4173.
 
-## Files
+## Pages and assets
 
-- `index.html`: page content, product illustrations, metadata, and links.
-- `styles.css`: brand colors, responsive layouts, and interaction styles.
-- `script.js`: accessible mobile navigation and copyright year.
-- `assets/`: supplied Northstar SVG wordmarks and PNG monograms.
+- `index.html`: landing page, services, product introductions, About preview and collaboration links.
+- `products.html`: flyerfly and Knect product catalogue.
+- `about.html`: company information and four partner profile slots.
+- `contact.html`: business contact details and email-draft form.
+- `styles.css`: responsive layouts, brand styles and reduced-motion-aware animations.
+- `script.js`: mobile navigation, progressive headline typing, scroll reveals and contact email composition.
+- `assets/`: supplied Northstar logos and monograms, plus an SVG monogram extracted from the wordmark.
 
-Typography uses Space Grotesk from Google Fonts with a sans-serif fallback. The layout follows the supplied Reference.jpg: centered navigation and hero, four-pill rows, split feature, tall gray service cards, dark product section, capsule artwork, and large footer. Northstar’s navy and cyan replace the reference’s black and purple. Product graphics are CSS and inline SVG compositions. The transparent monogram SVG is extracted from the supplied wordmark.
+The design follows the supplied Reference.jpg with Northstar navy/cyan branding and Space Grotesk typography. Graphics use CSS and inline SVG. The headline types once, retains a stable layout and is announced as a complete heading to screen readers. Reduced motion shows complete text and disables decorative motion.
 
-The flyerfly CTA currently opens an email inquiry because its public URL has not been confirmed. Update `#flyerfly-link` in `index.html` when the destination is available. Knect links to https://knect.cc.
+## Content still needed
 
-## Verification
+- The four partners’ names, roles and bios. About currently labels these as “Partner 01–04 / Profile coming soon.”
+- Confirmation of the flyerfly spelling and public URL. “Explore flyerfly” opens its dedicated product section; enquiries open the Contact page with flyerfly selected.
 
-Checked in a browser at 1280, 820, 390, and 320px viewport widths. Verified no horizontal page overflow, valid internal anchor targets, loaded brand images, no browser console errors, and mobile menu open/close behavior. JavaScript syntax checked with `node --check script.js`.
+Knect links to https://knect.cc and is described using the owner’s supplied AI-agent positioning. Smart-home collaboration links to https://dawanjehan.com. These external sites could not be retrieved during this session.
+
+The contact form validates required fields and prepares a mailto draft. It does not submit to a server or claim a message was sent.
+
+## Checks
+
+JavaScript syntax and Git whitespace checks pass. HTML nesting, duplicate IDs, internal anchors and local page links were checked. Browser checks covered headline completion, product navigation, contact topic preselection, required-field validation, mobile navigation and responsive layouts.
