@@ -24,7 +24,8 @@ document.addEventListener('click', (event) => {
 window.matchMedia('(min-width: 701px)').addEventListener('change', closeMenu);
 document.querySelector('#year').textContent = new Date().getFullYear();
 
-// Text is complete without JavaScript and announced once by the heading's label.
+// Keep the first line visible. Type the second line once per tab session.
+// Screen readers and reduced-motion users receive the complete heading.
 const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
 const typeLines = [...document.querySelectorAll('[data-type]')];
 let typingTimer;
@@ -35,45 +36,27 @@ function finishTyping() {
     line.classList.remove('is-typing');
   });
 }
-if (!motionPreference.matches && typeLines.length) {
-  typeLines.forEach(line => { line.textContent = ''; });
-  let lineIndex = 0;
+let hasSeenIntro = false;
+try { hasSeenIntro = sessionStorage.getItem('northstar-intro-seen') === 'true'; } catch { /* Storage can be unavailable. */ }
+if (!motionPreference.matches && !hasSeenIntro && typeLines.length > 1) {
+  const line = typeLines[1];
+  line.textContent = '';
   let characterIndex = 0;
+  try { sessionStorage.setItem('northstar-intro-seen', 'true'); } catch { /* Animation still works without storage. */ }
   function typeNext() {
-    const line = typeLines[lineIndex];
     line.classList.add('is-typing');
     line.textContent = line.dataset.type.slice(0, ++characterIndex);
-    if (characterIndex < line.dataset.type.length) {
-      typingTimer = setTimeout(typeNext, 48);
-    } else {
-      line.classList.remove('is-typing');
-      lineIndex++;
-      characterIndex = 0;
-      if (lineIndex < typeLines.length) typingTimer = setTimeout(typeNext, 200);
-    }
+    if (characterIndex < line.dataset.type.length) typingTimer = setTimeout(typeNext, 32);
+    else line.classList.remove('is-typing');
   }
-  typingTimer = setTimeout(typeNext, 180);
-}
-
-let revealObserver;
-if (!motionPreference.matches && 'IntersectionObserver' in window) {
-  revealObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add('is-visible');
-      revealObserver.unobserve(entry.target);
-    });
-  }, { threshold: 0.08 });
-  document.querySelectorAll('.feature-copy, .flyerfly-graphic, .knect-graphic, .page-section-heading, .team-card').forEach(element => {
-    element.classList.add('reveal-ready');
-    revealObserver.observe(element);
-  });
+  typingTimer = setTimeout(typeNext, 120);
 }
 motionPreference.addEventListener('change', event => {
-  if (!event.matches) return;
-  finishTyping();
-  revealObserver?.disconnect();
-  document.querySelectorAll('.reveal-ready').forEach(element => element.classList.add('is-visible'));
+  if (event.matches) finishTyping();
+});
+// Never make returning to the page restart or resume an unfinished intro.
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) finishTyping();
 });
 
 const contactForm = document.querySelector('#contact-form');
@@ -89,5 +72,37 @@ if (contactForm) {
     const body = `Name: ${fields.get('name')}\nEmail: ${fields.get('email')}\n\n${fields.get('message')}`;
     window.location.href = `mailto:hello@northstarlabs.pk?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     document.querySelector('#form-status').textContent = 'Your email draft is ready to open. If your email app did not open, email hello@northstarlabs.pk directly.';
+  });
+}
+
+
+// Reveal content once, without hiding the initial viewport or replaying on scroll-up.
+if ('IntersectionObserver' in window && !motionPreference.matches) {
+  const revealTargets = document.querySelectorAll(
+    '.work-section > h2, .products-heading, .service-card, .feature-copy, .flyerfly-graphic, ' +
+    '.knect-graphic, .about-section > div, .building-cta > div, ' +
+    '.company-story > *, .page-section-heading, .team-card, .page-cta, ' +
+    '.contact-layout > *, .footer-heading, .footer-navigation'
+  );
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.remove('is-pending');
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -48px 0px' });
+  revealTargets.forEach(element => {
+    if (element.getBoundingClientRect().top < window.innerHeight) return;
+    element.classList.add('scroll-reveal', 'is-pending');
+    observer.observe(element);
+    element.addEventListener('focusin', () => {
+      element.classList.remove('is-pending');
+      observer.unobserve(element);
+    }, { once: true });
+  });
+  motionPreference.addEventListener('change', event => {
+    if (!event.matches) return;
+    observer.disconnect();
+    revealTargets.forEach(element => element.classList.remove('is-pending'));
   });
 }
