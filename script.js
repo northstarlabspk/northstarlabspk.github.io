@@ -1,0 +1,108 @@
+const menuButton = document.querySelector('.menu-toggle');
+const navigation = document.querySelector('#main-nav');
+function closeMenu() {
+  menuButton.setAttribute('aria-expanded', 'false');
+  navigation.classList.remove('is-open');
+}
+menuButton.addEventListener('click', () => {
+  const expanded = menuButton.getAttribute('aria-expanded') === 'true';
+  menuButton.setAttribute('aria-expanded', String(!expanded));
+  navigation.classList.toggle('is-open', !expanded);
+});
+navigation.addEventListener('click', (event) => {
+  if (event.target.closest('a')) closeMenu();
+});
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
+    closeMenu();
+    menuButton.focus();
+  }
+});
+document.addEventListener('click', (event) => {
+  if (!event.target.closest('.site-header')) closeMenu();
+});
+window.matchMedia('(min-width: 701px)').addEventListener('change', closeMenu);
+document.querySelector('#year').textContent = new Date().getFullYear();
+
+// Keep the first line visible. Type the second line once per tab session.
+// Screen readers and reduced-motion users receive the complete heading.
+const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+const typeLines = [...document.querySelectorAll('[data-type]')];
+let typingTimer;
+function finishTyping() {
+  clearTimeout(typingTimer);
+  typeLines.forEach(line => {
+    line.textContent = line.dataset.type;
+    line.classList.remove('is-typing');
+  });
+}
+let hasSeenIntro = false;
+try { hasSeenIntro = sessionStorage.getItem('northstar-intro-seen') === 'true'; } catch { /* Storage can be unavailable. */ }
+if (!motionPreference.matches && !hasSeenIntro && typeLines.length > 1) {
+  const line = typeLines[1];
+  line.textContent = '';
+  let characterIndex = 0;
+  try { sessionStorage.setItem('northstar-intro-seen', 'true'); } catch { /* Animation still works without storage. */ }
+  function typeNext() {
+    line.classList.add('is-typing');
+    line.textContent = line.dataset.type.slice(0, ++characterIndex);
+    if (characterIndex < line.dataset.type.length) typingTimer = setTimeout(typeNext, 32);
+    else line.classList.remove('is-typing');
+  }
+  typingTimer = setTimeout(typeNext, 120);
+}
+motionPreference.addEventListener('change', event => {
+  if (event.matches) finishTyping();
+});
+// Never make returning to the page restart or resume an unfinished intro.
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) finishTyping();
+});
+
+const contactForm = document.querySelector('#contact-form');
+if (contactForm) {
+  const product = new URLSearchParams(window.location.search).get('product');
+  const interest = contactForm.elements.namedItem('interest');
+  if ([...interest.options].some(option => option.value === product)) interest.value = product;
+  contactForm.addEventListener('submit', event => {
+    event.preventDefault();
+    if (!contactForm.reportValidity()) return;
+    const fields = new FormData(contactForm);
+    const subject = `Northstar enquiry: ${fields.get('interest')}`;
+    const body = `Name: ${fields.get('name')}\nEmail: ${fields.get('email')}\n\n${fields.get('message')}`;
+    window.location.href = `mailto:hello@northstarlabs.pk?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    document.querySelector('#form-status').textContent = 'Your email draft is ready to open. If your email app did not open, email hello@northstarlabs.pk directly.';
+  });
+}
+
+
+// Reveal content once, without hiding the initial viewport or replaying on scroll-up.
+if ('IntersectionObserver' in window && !motionPreference.matches) {
+  const revealTargets = document.querySelectorAll(
+    '.work-section > h2, .products-heading, .service-card, .feature-copy, .flyerfly-graphic, ' +
+    '.knect-graphic, .about-section > div, .building-cta > div, ' +
+    '.company-story > *, .page-section-heading, .team-card, .page-cta, ' +
+    '.contact-layout > *, .footer-heading, .footer-navigation'
+  );
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.remove('is-pending');
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -48px 0px' });
+  revealTargets.forEach(element => {
+    if (element.getBoundingClientRect().top < window.innerHeight) return;
+    element.classList.add('scroll-reveal', 'is-pending');
+    observer.observe(element);
+    element.addEventListener('focusin', () => {
+      element.classList.remove('is-pending');
+      observer.unobserve(element);
+    }, { once: true });
+  });
+  motionPreference.addEventListener('change', event => {
+    if (!event.matches) return;
+    observer.disconnect();
+    revealTargets.forEach(element => element.classList.remove('is-pending'));
+  });
+}

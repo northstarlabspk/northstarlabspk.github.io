@@ -3,188 +3,94 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Northstar Labs (Private) Limited · Software, crafted with care</title>
-  <meta name="description" content="Northstar Labs (Private) Limited is a software company in Lahore, Pakistan, and the maker of Knect.">
+  <meta name="theme-color" content="#0d2646">
+  <title>Northstar Labs · Thoughtful software. Built for what’s next.</title>
+  <meta name="description" content="Northstar Labs is an independent software company in Lahore. We build digital products, intelligent systems, and thoughtful automation.">
+  <meta property="og:title" content="Northstar Labs · Thoughtful software">
+  <meta property="og:description" content="Digital products, intelligent systems, and thoughtful automation. Built in Lahore, Pakistan.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/ns-mono-dark.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --ink: #0e0f13;
-      --paper: #f5f1ea;
-      --muted: #6f6a61;
-      --line: #dcd5c8;
-      --accent: #b8862f;
-      --serif: "Fraunces", Georgia, serif;
-      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background: var(--paper);
-      color: var(--ink);
-      font-family: var(--sans);
-      font-size: 17px;
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
-    }
-    a { color: inherit; }
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
-
-    /* Nav */
-    nav { display: flex; justify-content: space-between; align-items: center; padding: 32px 0; }
-    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-family: var(--serif); font-size: 22px; letter-spacing: -0.01em; }
-    .brand svg { width: 22px; height: 22px; color: var(--accent); }
-    nav ul { display: flex; gap: 36px; list-style: none; margin: 0; padding: 0; font-size: 14px; letter-spacing: 0.04em; }
-    nav ul a { text-decoration: none; color: var(--muted); transition: color .2s; }
-    nav ul a:hover { color: var(--ink); }
-
-    /* Hero */
-    .hero { padding: 120px 0 140px; border-bottom: 1px solid var(--line); position: relative; }
-    .eyebrow { font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); margin-bottom: 28px; }
-    h1 {
-      font-family: var(--serif); font-weight: 300;
-      font-size: clamp(44px, 7.5vw, 104px);
-      line-height: 1.02; letter-spacing: -0.035em;
-      margin: 0; max-width: 14ch;
-    }
-    h1 em { font-style: italic; color: var(--accent); }
-    .lede { max-width: 46ch; color: var(--muted); font-size: 19px; margin-top: 40px; }
-    .hero-star { position: absolute; right: 0; top: 110px; width: 220px; height: 220px; color: var(--line); animation: spin 120s linear infinite; }
-    @keyframes spin { to { transform: rotate(360deg); } }
-
-    /* Sections */
-    section { padding: 120px 0; border-bottom: 1px solid var(--line); }
-    .grid { display: grid; grid-template-columns: 1fr 2fr; gap: 64px; }
-    .label { font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); padding-top: 10px; }
-    h2 { font-family: var(--serif); font-weight: 300; font-size: clamp(32px, 4vw, 48px); line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 24px; }
-    .services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 48px; border-top: 1px solid var(--line); }
-    .service { padding: 32px 28px 8px 0; }
-    .service + .service { padding-left: 28px; border-left: 1px solid var(--line); }
-    .num { font-family: var(--serif); font-style: italic; color: var(--accent); font-size: 18px; }
-    .service h3 { font-family: var(--serif); font-weight: 400; font-size: 22px; margin: 12px 0 8px; }
-    .service p { color: var(--muted); font-size: 15px; margin: 0; }
-
-    /* Product */
-    .product { background: var(--ink); color: var(--paper); border-bottom: none; }
-    .product .label { color: #8d877c; }
-    .product h2 em { font-style: italic; color: var(--accent); }
-    .product p { color: #b9b2a5; max-width: 52ch; }
-    .link-arrow { display: inline-flex; align-items: center; gap: 10px; margin-top: 24px; text-decoration: none; font-size: 15px; letter-spacing: 0.04em; border-bottom: 1px solid var(--accent); padding-bottom: 4px; color: var(--paper); transition: gap .25s; }
-    .link-arrow:hover { gap: 16px; }
-
-    /* Contact */
-    .contact dl { display: grid; grid-template-columns: 140px 1fr; gap: 18px 24px; margin: 8px 0 0; }
-    .contact dt { font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); padding-top: 4px; }
-    .contact dd { margin: 0; font-family: var(--serif); font-size: 22px; font-weight: 300; }
-    .contact dd a { text-decoration: none; border-bottom: 1px solid var(--line); transition: border-color .2s; }
-    .contact dd a:hover { border-color: var(--accent); }
-
-    footer { padding: 40px 0 56px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; font-size: 13px; color: var(--muted); }
-
-    @media (max-width: 800px) {
-      nav ul { display: none; }
-      .hero { padding: 72px 0 96px; }
-      .hero-star { width: 120px; height: 120px; top: 40px; }
-      section { padding: 80px 0; }
-      .grid { grid-template-columns: 1fr; gap: 16px; }
-      .services { grid-template-columns: 1fr; }
-      .service, .service + .service { padding: 28px 0; border-left: none; border-bottom: 1px solid var(--line); }
-      .contact dl { grid-template-columns: 1fr; gap: 4px; }
-      .contact dd { margin-bottom: 18px; }
-    }
-    @media (prefers-reduced-motion: reduce) { .hero-star { animation: none; } }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261223-opencta">
+  <script src="script.js?v=20261222-5" defer></script>
 </head>
 <body>
-  <div class="wrap">
-    <nav>
-      <a class="brand" href="#">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0l2.4 9.6L24 12l-9.6 2.4L12 24l-2.4-9.6L0 12l9.6-2.4z"/></svg>
-        Northstar Labs
-      </a>
-      <ul>
-        <li><a href="#work">What we do</a></li>
-        <li><a href="#knect">Knect</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
-
-    <header class="hero">
-      <svg class="hero-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.15" aria-hidden="true"><path d="M12 0l2.4 9.6L24 12l-9.6 2.4L12 24l-2.4-9.6L0 12l9.6-2.4z"/><circle cx="12" cy="12" r="11.5"/></svg>
-      <div class="eyebrow">Lahore, Pakistan</div>
-      <h1>Software, <em>crafted</em> with quiet precision.</h1>
-      <p class="lede">Northstar Labs (Private) Limited is an independent software company. We design and build thoughtful digital products, and we are the team behind Knect.</p>
+  <svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+    <symbol id="icon-code" viewBox="0 0 64 64"><path d="m21 15-17 17 17 17m22-34 17 17-17 17M38 7 26 57"/></symbol>
+    <symbol id="icon-star" viewBox="0 0 64 64"><path d="M32 2C28 23 23 28 2 32c21 4 26 9 30 30 4-21 9-26 30-30C41 28 36 23 32 2Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="icon-home" viewBox="0 0 64 64"><path d="M6 29 32 7l26 22M13 24v32h38V24M25 56V37h14v19"/></symbol>
+    <symbol id="icon-screen" viewBox="0 0 64 64"><rect x="4" y="9" width="56" height="38" rx="3"/><path d="M32 47v10M20 57h24M24 20l17 8-17 8Z"/></symbol>
+    <symbol id="icon-message" viewBox="0 0 64 64"><path d="M54 7H10a5 5 0 0 0-5 5v31a5 5 0 0 0 5 5h9v12l15-12h20a5 5 0 0 0 5-5V12a5 5 0 0 0-5-5Z"/><path d="M17 22h30M17 33h19"/></symbol>
+    <symbol id="icon-connect" viewBox="0 0 64 64"><path d="M22 40 40 22M25 17l5-5a14 14 0 0 1 20 20l-5 5M39 47l-5 5a14 14 0 0 1-20-20l5-5"/></symbol>
+    <symbol id="icon-arrow" viewBox="0 0 64 64"><path d="M12 52 52 12M12 12h40v40"/></symbol>
+  </defs></svg>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="hero-shell" id="top">
+    <header class="site-header wrap">
+      <a class="brand" href="index.html" aria-label="Northstar Labs home"><img src="assets/ns-logo-white.svg" alt="Northstar Labs" width="304" height="57"></a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav">Menu <span aria-hidden="true">+</span></button>
+      <nav id="main-nav" aria-label="Main navigation"><a href="index.html#work">What we do</a><a href="products.html">Products</a><a href="about.html">About us</a><a href="contact.html">Contact</a></nav>
     </header>
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <h1 id="hero-title" class="type-heading" aria-label="Thoughtful software. Built for what’s next."><span class="type-line" aria-hidden="true"><span class="type-spacer">Thoughtful software.</span><span class="type-ink" data-type="Thoughtful software.">Thoughtful software.</span></span><span class="type-line" aria-hidden="true"><span class="type-spacer">Built for what’s next.</span><span class="type-ink" data-type="Built for what’s next.">Built for what’s next.</span></span></h1>
+      <p>We turn ideas into useful digital products,<br>  intelligent systems and thoughtful automation.</p>
+      <a class="button" href="#products">Explore our work<svg class="button-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+    </section>
+    <div class="build-strip wrap">
+      <h2>What we build</h2>
+      <div class="pill-grid">
+        <a class="discipline-pill" href="#software"><svg class="icon motion-code" aria-hidden="true" viewBox="0 0 64 64"><path class="code-left" d="m21 15-17 17 17 17"/><path class="code-right" d="m43 15 17 17-17 17"/><path d="M38 7 26 57"/></svg><span>Software for<br> everyday work</span></a>
+        <a class="discipline-pill" href="#intelligence"><svg class="icon motion-star" aria-hidden="true" viewBox="0 0 64 64"><use href="#icon-star"/></svg><span>AI agents for<br> businesses</span></a>
+        <a class="discipline-pill" href="#automation"><svg class="icon motion-home" aria-hidden="true" viewBox="0 0 64 64"><path class="house-body" d="M13 27 32 11l19 16v29H13Z"/><path d="M6 29 32 7l26 22"/><path class="house-door" d="M28 56V39h12v17"/><path class="house-window" d="M18 32h7v8h-7Z"/><path class="house-signal" d="M27 23q5-5 10 0m-7 4q2-2 4 0"/></svg><span>Smart-home automation<br> <small>Coming soon</small></span></a>
+      </div>
+    </div>
   </div>
-
-  <section id="work">
-    <div class="wrap">
-      <div class="grid">
-        <div class="label">What we do</div>
-        <div>
-          <h2>Small team, careful work, products that last.</h2>
-          <div class="services">
-            <div class="service">
-              <div class="num">i.</div>
-              <h3>Product engineering</h3>
-              <p>Web and mobile applications built end to end, from first sketch to production.</p>
-            </div>
-            <div class="service">
-              <div class="num">ii.</div>
-              <h3>Platform integrations</h3>
-              <p>Reliable connections to the platforms businesses already use every day.</p>
-            </div>
-            <div class="service">
-              <div class="num">iii.</div>
-              <h3>IT services</h3>
-              <p>Software development and technical consulting for clients at home and abroad.</p>
-            </div>
-          </div>
-        </div>
+  <main id="main">
+    <section class="work-section wrap" id="work" aria-labelledby="work-title">
+      <h2 id="work-title">Software, intelligence<br> and automation.</h2>
+      <div class="service-grid">
+        <article class="service-card" id="software"><span class="icon-circle"><svg class="icon motion-code" aria-hidden="true" viewBox="0 0 64 64"><path class="code-left" d="m21 15-17 17 17 17"/><path class="code-right" d="m43 15 17 17-17 17"/><path d="M38 7 26 57"/></svg></span><div><h3>Software<br> with purpose</h3><p>SaaS products, custom applications and integrations. Built around real business needs.</p><a href="#products">Explore our products</a></div></article>
+        <article class="service-card" id="intelligence"><span class="icon-circle"><svg class="icon motion-star" aria-hidden="true" viewBox="0 0 64 64"><use href="#icon-star"/></svg></span><div><h3>Intelligence<br> in practice</h3><p>AI agents that help businesses answer questions, simplify workflows and connect the tools their teams use every day.</p><a href="#knect">Meet Knect</a></div></article>
+        <article class="service-card" id="automation"><span class="icon-circle"><svg class="icon motion-home" aria-hidden="true" viewBox="0 0 64 64"><path class="house-body" d="M13 27 32 11l19 16v29H13Z"/><path d="M6 29 32 7l26 22"/><path class="house-door" d="M28 56V39h12v17"/><path class="house-window" d="M18 32h7v8h-7Z"/><path class="house-signal" d="M27 23q5-5 10 0m-7 4q2-2 4 0"/></svg></span><div><h3>Connected<br> living</h3><p>Smart-home automation for lighting, comfort and everyday routines. Thoughtfully connected. Coming soon.</p><a href="mailto:hello@northstarlabs.pk?subject=Smart-home%20automation">Discuss automation</a></div></article>
       </div>
-    </div>
-  </section>
-
-  <section id="knect" class="product">
-    <div class="wrap">
-      <div class="grid">
-        <div class="label">Our product</div>
-        <div>
-          <h2>Meet <em>Knect</em>.</h2>
-          <p>Knect is designed, built and operated by Northstar Labs (Private) Limited.</p>
-          <a class="link-arrow" href="https://knect.cc">Visit knect.cc <span aria-hidden="true">&rarr;</span></a>
-        </div>
+      <a class="underlined-link" href="mailto:hello@northstarlabs.pk">Have a project in mind?</a>
+    </section>
+    <section class="products-section dark-section" id="products" aria-labelledby="products-title">
+    <div class="products-heading wrap"><h2 id="products-title">Our products.</h2></div>
+    <section class="flyerfly-section wrap" aria-labelledby="flyerfly-title">
+      <div class="feature-copy" id="flyerfly">
+        <p class="section-label">Flyerfly · Digital signage software</p><h2 id="flyerfly-title">flyerfly, a<br> new way to<br> run your screens.</h2>
+        <p>Digital signage for business screens. Create, schedule and manage your content from anywhere, all in one place.</p>
+        <a class="button" id="flyerfly-link" href="products.html#flyerfly">Explore flyerfly<svg class="button-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
       </div>
-    </div>
-  </section>
-
-  <section id="contact" class="contact">
-    <div class="wrap">
-      <div class="grid">
-        <div class="label">Contact</div>
-        <div>
-          <h2>Let&rsquo;s talk.</h2>
-          <dl>
-            <dt>Company</dt>
-            <dd>Northstar Labs (Private) Limited</dd>
-            <dt>Email</dt>
-            <dd><a href="mailto:contact@northstarlabs.pk">contact@northstarlabs.pk</a></dd>
-            <dt>Office</dt>
-            <!-- Use the exact address you entered in Meta Business Verification -->
-            <dd>243 Khayaban-E-Amin Road, Lahore, Punjab, 54792, Pakistan</dd>
-          </dl>
-        </div>
+      <div class="flyerfly-graphic" role="img" aria-label="flyerfly connects every screen to one dashboard, from anywhere">
+        <div class="graphic-row first-row"><div class="graphic-pill light-pill">Every screen.</div><div class="circle navy-circle"><svg class="icon motion-screen" aria-hidden="true" viewBox="0 0 64 64"><rect class="screen-face" x="4" y="9" width="56" height="38" rx="3"/><path d="M32 47v10M20 57h24"/><path class="screen-play" d="m24 20 17 8-17 8Z"/></svg></div></div>
+        <div class="graphic-pill cyan-pill"><span>One dashboard.</span><svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></div>
+        <div class="graphic-row last-row"><div class="circle cyan-circle"><svg class="icon motion-star" aria-hidden="true" viewBox="0 0 64 64"><use href="#icon-star"/></svg></div><div class="graphic-pill light-pill">Your content.<br> From anywhere.</div></div>
       </div>
-    </div>
-  </section>
+    </section>
+    <section class="knect-section" id="knect" aria-labelledby="knect-title">
+      <div class="wrap">
+        <div class="knect-feature">
+          <div class="feature-copy"><p class="section-label">Knect · AI for e-commerce</p><h2 id="knect-title">Every customer<br> answered, on<br> every channel.</h2><p>An AI agent for your online business. Knect brings your store’s presence and customer conversations together across channels, helping you respond wherever customers find you.</p><a class="button" href="https://knect.cc" target="_blank" rel="noopener noreferrer">Explore Knect<svg class="button-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div>
+          <div class="knect-graphic channel-diagram"><p class="channels-heading">Where your customers already are</p><ul class="knect-channel-list"><li class="knect-channel web"><span class="channel-logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg></span><span><strong>Website chat</strong></span></li><li class="knect-channel whatsapp"><span class="channel-logo"><img src="assets/channels/whatsapp.svg" alt="" width="24" height="24" loading="lazy"></span><span><strong>WhatsApp</strong></span></li><li class="knect-channel instagram"><span class="channel-logo"><img src="assets/channels/instagram.svg" alt="" width="24" height="24" loading="lazy"></span><span><strong>Instagram</strong></span></li><li class="knect-channel messenger"><span class="channel-logo"><img src="assets/channels/messenger.svg" alt="" width="24" height="24" loading="lazy"></span><span><strong>Messenger <span class="channel-soon">(Soon)</span></strong></span></li><li class="knect-channel shopify"><span class="channel-logo"><img src="assets/channels/shopify.svg" alt="" width="24" height="24" loading="lazy"></span><span><strong>Shopify</strong><small class="channel-status ">Products & stock</small></span></li></ul><div class="channel-connector" aria-hidden="true"></div><div class="knect-hub"><span class="hub-mark" aria-hidden="true">k.</span><div><strong>One AI agent. Ready to help.</strong><p>Conversations, products and answers.<br> Connected through Knect.</p></div></div></div>
+        </div>
 
-  <div class="wrap">
-    <footer>
-      <span>&copy; 2026 Northstar Labs (Private) Limited. All rights reserved.</span>
-      <span>Registered in Pakistan with the SECP.</span>
-    </footer>
-  </div>
+      </div>
+    </section>
+    </section>
+    <section class="about-section wrap" id="about" aria-label="About Northstar Labs">
+      <div><p>Northstar Labs is an independent software company based in Lahore. We build thoughtful digital products, services and integrations. From SaaS platforms to the tools businesses use every day.</p><a class="button" href="about.html">About Northstar<svg class="button-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a class="about-email" href="mailto:hello@northstarlabs.pk">hello@northstarlabs.pk</a></div>
+      <div class="about-graphic" aria-hidden="true"><div class="small-capsule"><span class="small-disc"><svg class="icon motion-code" aria-hidden="true" viewBox="0 0 64 64"><path class="code-left" d="m21 15-17 17 17 17"/><path class="code-right" d="m43 15 17 17-17 17"/><path d="M38 7 26 57"/></svg></span><span class="capsule-line"></span><span class="small-disc bottom-disc"><svg class="icon motion-star" aria-hidden="true" viewBox="0 0 64 64"><use href="#icon-star"/></svg></span></div></div>
+    </section>
+    <section class="building-section" aria-labelledby="building-title"><div class="wrap building-cta"><h2 id="building-title">What can we<br> build for you?</h2><div class="building-cta-copy"><p>Software, AI agents and automation, built around your business.</p><a class="button" href="contact.html">Let’s talk<svg class="button-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div></div></section>
+  </main>
+  <footer class="site-footer dark-section" id="contact"><div class="wrap">
+    <div class="footer-heading"><h2>Explore Northstar.</h2><a class="button" href="contact.html">Let’s talk<svg class="button-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div>
+    <div class="footer-navigation"><div><p>Northstar</p><a href="about.html">About us</a><a href="about.html#team">Our team</a><a href="contact.html">Contact</a></div><div><p>Our work</p><a href="index.html#work">What we do</a><a href="products.html">Products</a><a href="index.html#automation">Smart-home automation</a></div><div><p>Products</p><a href="products.html#flyerfly">Flyerfly</a><a href="https://knect.cc" target="_blank" rel="noopener noreferrer">Knect</a></div></div>
+    <div class="footer-bottom"><div class="footer-identity"><a class="brand" href="index.html" aria-label="Northstar Labs home"><img src="assets/ns-logo-white.svg" alt="Northstar Labs" width="304" height="57" loading="lazy"></a><p class="registered">Lahore, Pakistan · Registered with the SECP</p></div><p>© <span id="year">2026</span> Northstar Labs (Private) Limited.<br> All rights reserved.</p><a class="back-top" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 14 7-7 7 7"/></svg></a></div>
+  </div></footer>
 </body>
 </html>
