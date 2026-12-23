@@ -109,7 +109,7 @@ if (contactForm) {
     const fields = new FormData(contactForm);
     const interest = fields.get('interest');
     const body = `Hi Northstar Labs, I’d like to know more about ${interest}.`;
-    window.location.href = `https://api.whatsapp.com/send/?phone=923007888447&text=${encodeURIComponent(body)}&type=phone_number&app_absent=0`;
+    window.location.href = `https://api.whatsapp.com/send/?phone=923186807809&text=${encodeURIComponent(body)}&type=phone_number&app_absent=0`;
     document.querySelector('#form-status').textContent = 'Your WhatsApp message is ready to send.';
   });
 }
