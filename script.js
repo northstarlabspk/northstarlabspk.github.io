@@ -1,4 +1,38 @@
 const menuButton = document.querySelector('.menu-toggle');
+// Product images open in an accessible, dismissible full-size preview.
+const productImages = document.querySelectorAll('.knect-product-preview img, .flyerfly-photos img');
+if (productImages.length) {
+  const dialog = document.createElement('dialog');
+  dialog.className = 'image-preview-dialog';
+  dialog.setAttribute('aria-label', 'Product image preview');
+  const close = document.createElement('button');
+  close.className = 'image-preview-close';
+  close.type = 'button';
+  close.textContent = '×';
+  close.setAttribute('aria-label', 'Close image preview');
+  const preview = document.createElement('img');
+  dialog.append(close, preview);
+  document.body.append(dialog);
+  close.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+  dialog.addEventListener('close', () => document.body.classList.remove('image-preview-open'));
+  productImages.forEach(img => {
+    const oldLink = img.closest('a');
+    const trigger = document.createElement('button');
+    trigger.type = 'button';
+    trigger.className = 'product-image-trigger';
+    trigger.setAttribute('aria-label', `Enlarge: ${img.alt}`);
+    trigger.setAttribute('aria-haspopup', 'dialog');
+    if (oldLink) { oldLink.replaceWith(trigger); trigger.append(img); }
+    else { img.replaceWith(trigger); trigger.append(img); }
+    trigger.addEventListener('click', () => {
+      preview.src = img.currentSrc || img.src;
+      preview.alt = img.alt;
+      dialog.showModal();
+      document.body.classList.add('image-preview-open');
+    });
+  });
+}
 const navigation = document.querySelector('#main-nav');
 function closeMenu() {
   menuButton.setAttribute('aria-expanded', 'false');
@@ -84,7 +118,7 @@ if (contactForm) {
 // Reveal content once, without hiding the initial viewport or replaying on scroll-up.
 if ('IntersectionObserver' in window && !motionPreference.matches) {
   const revealTargets = document.querySelectorAll(
-    '.work-section > h2, .products-heading, .service-card, .feature-copy, .flyerfly-graphic, ' +
+    '.work-section > h2, .products-heading, .products-intro, .service-card, .feature-copy, .flyerfly-graphic, ' +
     '.knect-graphic, .about-section > div, .building-cta > div, ' +
     '.about-lead, .about-story, .page-section-heading, .team-card, .page-cta, ' +
     '.contact-layout > *, .footer-heading, .footer-navigation'
