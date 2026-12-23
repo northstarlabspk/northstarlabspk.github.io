@@ -70,10 +70,10 @@ if (contactForm) {
     event.preventDefault();
     if (!contactForm.reportValidity()) return;
     const fields = new FormData(contactForm);
-    const subject = `Northstar enquiry: ${fields.get('interest')}`;
-    const body = `Name: ${fields.get('name')}\nEmail: ${fields.get('email')}\n\n${fields.get('message')}`;
-    window.location.href = `mailto:hello@northstarlabs.pk?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    document.querySelector('#form-status').textContent = 'Your email draft is ready to open. If your email app did not open, email hello@northstarlabs.pk directly.';
+    const interest = fields.get('interest');
+    const body = `Hi Northstar Labs, I’d like to know more about ${interest}.`;
+    window.location.href = `https://api.whatsapp.com/send/?phone=923007888447&text=${encodeURIComponent(body)}&type=phone_number&app_absent=0`;
+    document.querySelector('#form-status').textContent = 'Your WhatsApp message is ready to send.';
   });
 }
 
