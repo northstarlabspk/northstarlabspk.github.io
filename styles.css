@@ -293,7 +293,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--cyan); outline-
 .button:focus-visible .button-arrow { transform: translateX(2px); }
 .build-strip { text-align: center; max-width: 1380px; }
 .build-strip .pill-grid { grid-template-columns: repeat(3,1fr); max-width: 1060px; margin-inline: auto; }
-.build-strip .discipline-pill { justify-content: center; text-align: left; }
+.build-strip .discipline-pill { justify-content: center; text-align: center; }
 .discipline-pill small { font-size: .8em; opacity: .75; }
 .work-section { padding-top: 150px; padding-bottom: 0; }
 
@@ -748,4 +748,13 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--cyan); outline-
  .building-cta-copy p { font-size: 17px; margin-bottom: 20px; }
  .cta-contact { font-size: 20px; }
  .cta-arrow { width: 56px; height: 56px; }
+}
+
+@media(max-width:700px) {
+ .site-header { flex-wrap: nowrap; }
+ .menu-toggle { width: 46px; height: 46px; min-width: 46px; padding: 11px; border-radius: 50%; }
+ .menu-bars { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
+ .site-header nav { position: absolute; top: calc(100% - 4px); left: 0; right: 0; margin: 0; width: 100%; z-index: 20; box-shadow: 0 16px 32px #06182c26; }
+ .build-strip .discipline-pill { justify-content: center; text-align: center; }
+ .build-strip .discipline-pill > span { max-width: calc(100% - 47px); }
 }
