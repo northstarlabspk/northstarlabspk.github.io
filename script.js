@@ -40,6 +40,9 @@ function finishTyping() {
 }
 let hasSeenIntro = false;
 try { hasSeenIntro = sessionStorage.getItem('northstar-intro-seen') === 'true'; } catch { /* Storage can be unavailable. */ }
+if (!motionPreference.matches && hasSeenIntro) {
+  document.querySelector('.hero')?.classList.add('hero-return');
+}
 if (!motionPreference.matches && !hasSeenIntro && typeLines.length > 1) {
   const line = typeLines[1];
   line.textContent = '';
@@ -83,7 +86,7 @@ if ('IntersectionObserver' in window && !motionPreference.matches) {
   const revealTargets = document.querySelectorAll(
     '.work-section > h2, .products-heading, .service-card, .feature-copy, .flyerfly-graphic, ' +
     '.knect-graphic, .about-section > div, .building-cta > div, ' +
-    '.company-story > *, .page-section-heading, .team-card, .page-cta, ' +
+    '.about-lead, .about-story, .page-section-heading, .team-card, .page-cta, ' +
     '.contact-layout > *, .footer-heading, .footer-navigation'
   );
   const observer = new IntersectionObserver(entries => {
