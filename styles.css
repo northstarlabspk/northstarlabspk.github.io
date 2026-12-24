@@ -1059,7 +1059,14 @@ body.work-led-home, body.inner-page { background: #fafcfc; color: #101822; }
  .flyerfly-photos { padding: 12px; }
  .work-led-home .about-section { padding: 28px 22px; grid-template-columns: 1fr; gap: 32px; }
  .about-overview { grid-template-columns: 1fr; gap: 36px; padding-block: 40px; }
- .team-card { display: flex; align-items: center; }
+ .team-grid { gap: 18px; }
+ .inner-page .team-card { display: flex; flex-direction: row; align-items: center; text-align: left; gap: 18px; padding: 24px 20px; }
+ .inner-page .team-card .partner-avatar { width: 80px; height: 80px; flex: 0 0 80px; }
+ .inner-page .team-card .partner-details { min-width: 0; flex: 1; }
+ .inner-page .team-card h3 { font-size: 21px; }
+ .inner-page .team-card .partner-links { justify-content: flex-start; }
+ .inner-page .team-card .partner-links a { width: 36px; height: 36px; }
+ .inner-page .team-card .partner-links .social-icon { width: 16px; height: 16px; }
  .page-cta.about-contact-cta { padding: 32px 22px; }
  .work-led-home .work-section { padding-block: 40px; }
 }
