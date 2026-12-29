@@ -1150,13 +1150,6 @@ body.image-preview-open { overflow: hidden; }
  .inner-page :is(.flyerfly-section,.knect-section) { padding-block: 36px; }
 }
 
-/* Keep navigation visible while scrolling. */
-.inner-header { background: transparent; }
-.hero-shell > .site-header, .inner-header > .site-header { z-index: 100; transition: opacity 220ms ease, transform 220ms ease, box-shadow 220ms ease, background 220ms ease; }
-.hero-shell > .site-header.is-scrolled, .inner-header > .site-header.is-scrolled { position: fixed; top: 28px; left: 50%; transform: translateX(-50%) translateY(0); width: 89%; max-width: 1710px; box-sizing: border-box; min-height: 0; padding: 10px 18px; border-radius: 999px; background: rgba(255,255,255,.94); box-shadow: 0 4px 18px rgba(16,24,34,.1); backdrop-filter: blur(12px); }
-.hero-shell > .site-header.is-scrolled .brand, .inner-header > .site-header.is-scrolled .brand { padding: 0; background: transparent; box-shadow: none; }
-.hero-shell > .site-header.is-scrolled .brand img, .inner-header > .site-header.is-scrolled .brand img { width: 190px; }
-.hero-shell > .site-header.is-scrolled nav, .inner-header > .site-header.is-scrolled nav { background: transparent; box-shadow: none; }
 
 /* About: mission statement panel. */
 .inner-page .about-overview { padding-top: 72px; }
@@ -1172,8 +1165,7 @@ body.image-preview-open { overflow: hidden; }
 .inner-page .team-card h3 { text-align: center; }
 .inner-page .team-card .partner-links { justify-content: center; }
 @media(max-width:700px) {
- .hero-shell > .site-header.is-scrolled, .inner-header > .site-header.is-scrolled { top: 20px; width: calc(100% - 40px); padding: 8px 12px; border-radius: 28px; }
- .hero-shell > .site-header.is-scrolled .brand img, .inner-header > .site-header.is-scrolled .brand img { width: 158px; }
+
  .inner-page .about-overview { padding-top: 40px; }
  .inner-page .about-story { gap: 20px; padding: 36px 22px; border-radius: 20px; }
  .inner-page .about-story h2 { font-size: 32px; }

@@ -34,10 +34,6 @@ if (productImages.length) {
   });
 }
 const navigation = document.querySelector('#main-nav');
-const siteHeaders = document.querySelectorAll('.site-header');
-const updateHeaderState = () => siteHeaders.forEach(header => header.classList.toggle('is-scrolled', window.scrollY > 24));
-window.addEventListener('scroll', updateHeaderState, { passive: true });
-updateHeaderState();
 function closeMenu() {
   menuButton.setAttribute('aria-expanded', 'false');
   menuButton.setAttribute('aria-label', 'Open menu');
