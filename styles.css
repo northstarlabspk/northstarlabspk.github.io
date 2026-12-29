@@ -796,14 +796,22 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--cyan); outline-
 .building-section .building-cta .section-label { color: var(--navy); font-weight: 500; }
 .building-cta-copy p { color: #526273; }
 
-/* Keep identity and legal information together on the same footer row. */
-.footer-bottom { align-items: center; }
-.footer-identity { display: flex; flex-direction: column; gap: 10px; }
-.footer-bottom .footer-identity .registered { margin: 0; font-size: 10px; line-height: 1.5; color: #a9bbce; }
+/* The company identity is the first of four footer columns. */
+.site-footer .footer-navigation { grid-template-columns: minmax(280px,1.5fr) repeat(3,minmax(0,1fr)); gap: clamp(24px,3vw,50px); }
+.site-footer .footer-identity { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.site-footer .footer-identity .brand img { width: 230px; height: auto; }
+.site-footer .footer-identity .registered, .site-footer .footer-identity .footer-address { margin: 0; font-size: 15px; line-height: 1.5; color: #a9bbce; }
+.site-footer > .wrap { position: relative; }
+.site-footer .footer-bottom { position: absolute; right: 0; bottom: 16px; width: 44px; margin: 0; padding: 0; border: 0; }
+@media(max-width:900px) {
+ .site-footer .footer-navigation { grid-template-columns: repeat(2,minmax(0,1fr)); }
+ .site-footer .footer-navigation > .footer-identity { grid-column: 1/-1; }
+ .site-footer .footer-navigation > div:last-child { display: flex; grid-column: auto; }
+}
 @media(max-width:700px) {
- .footer-identity { width: 100%; gap: 8px; }
- .footer-bottom { gap: 20px; }
- .footer-bottom > p { margin: 0; }
+ .site-footer .footer-navigation { grid-template-columns: 1fr; }
+ .site-footer .footer-navigation > .footer-identity { grid-column: auto; }
+ .site-footer .footer-identity .brand img { width: 190px; }
 }
 
 /* Open, editorial contact invitation. */
@@ -955,8 +963,8 @@ body.work-led-home { background: var(--navy); color: #f5f7fc; }
 .work-led-home .about-section { grid-template-columns: 1fr 1fr; gap: 8%; padding-block: 80px; margin-top: 64px; border: 0; }
 .work-led-home .company-intro h2 { font-size: clamp(32px,3.4vw,52px); margin: 16px 0 22px; }
 .work-led-home .company-intro p { font-size: 18px; color: #c4d5e5; max-width: 520px; }
-.work-led-home .about-copy-line { white-space: nowrap; }
-@media(max-width:700px) { .work-led-home .about-copy-line { white-space: normal; } }
+
+.work-led-home .founder-preview .founders-pill { width: fit-content; margin: 0 auto 24px; padding: 7px 18px; border-radius: 999px; background: #d8edf7; color: #12628a; font-size: 14px; line-height: 1.4; }
 .founder-portraits { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; }
 .founder-portraits > img, .saad-portrait { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 50%; overflow: hidden; }
 .saad-portrait img { width: 100%; height: 100%; object-fit: cover; transform: none; }
@@ -1031,7 +1039,8 @@ body.work-led-home, body.inner-page { background: #fafcfc; color: #101822; }
 .work-led-home .work-section { padding-block: 72px; }
 .work-led-home .work-section h2 { max-width: 680px; margin: 0 auto 36px; font-weight: 400; }
 .work-led-home .service-card, .inner-page .team-card { padding: 30px; border: 0; border-radius: 24px; background: #fff; box-shadow: 0 8px 32px #142a3a06; }
-.work-led-home .service-card h3 { font-size: 28px; }
+.work-led-home .service-card h3 { font-size: 28px; white-space: nowrap; }
+@media(max-width:700px) { .work-led-home .service-card h3 { font-size: clamp(17px,5.2vw,28px); } }
 .work-led-home .about-section { padding: 48px 56px; margin-block: 24px 64px; border-radius: 28px; background: linear-gradient(120deg,#e9f5f9,#f8f5ed); gap: 56px; }
 .work-led-home .building-cta { display: block; text-align: center; padding-block: 36px; }
 .work-led-home .building-cta-copy { margin: 22px auto 0; }
@@ -1099,13 +1108,19 @@ body.inner-page { background: radial-gradient(ellipse 70vw 550px at 20vw 0,#dff5
 .inner-page .contact-form { max-width: 960px; margin-inline: auto; background: linear-gradient(120deg,#e9f5f9,#f8f5ed); border: 0; box-shadow: none; }
 .inner-page .contact-form h2 { color: #101822; }
 .inner-page .contact-form input, .inner-page .contact-form select, .inner-page .contact-form textarea { background: #fff; border-color: #c4d1da; }
-.inner-page .contact-details { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); max-width: 960px; margin: 28px auto 0; padding: 28px 0 0; border-top: 0; gap: 24px; color: #101822; }
+.inner-page .contact-details { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,1.5fr) minmax(0,.8fr); max-width: 960px; margin: 28px auto 0; padding: 28px 0 0; border-top: 0; gap: 24px; color: #101822; }
 .inner-page .contact-item { display: flex; align-items: center; justify-content: center; gap: 11px; min-width: 0; }
 .inner-page .contact-item-icon { display: grid; place-items: center; width: 32px; height: 32px; flex: 0 0 32px; border-radius: 50%; background: #101822; color: #fff; line-height: 1; }
 .inner-page .contact-item-icon svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 
 .inner-page .contact-item p:not(.contact-item-label), .inner-page .contact-item a { margin: 0; color: #101822; font-size: 15px; line-height: 1.45; overflow-wrap: anywhere; }
 .inner-page .contact-item a:hover { color: #007cae; }
+.inner-page .contact-item:nth-child(2) p { white-space: nowrap; }
+@media(max-width:950px) {
+ .inner-page .contact-details { grid-template-columns: 1fr; gap: 22px; }
+ .inner-page .contact-item { justify-content: flex-start; }
+ .inner-page .contact-item:nth-child(2) p { font-size: clamp(11px,3vw,15px); }
+}
 @media(max-width:700px) {
  .inner-page .contact-layout { padding-bottom: 48px; }
  .inner-page .contact-details { grid-template-columns: 1fr; gap: 22px; margin-top: 24px; padding: 24px 0 0; border-top: 0; }
@@ -1165,7 +1180,10 @@ body.image-preview-open { overflow: hidden; }
 .inner-page .team-card h3 { text-align: center; }
 .inner-page .team-card .partner-links { justify-content: center; }
 @media(max-width:700px) {
-
+ .inner-page .team-card { text-align: left; }
+ .inner-page .team-card .partner-details { align-items: flex-start; }
+ .inner-page .team-card h3 { text-align: left; }
+ .inner-page .team-card .partner-links { justify-content: flex-start; }
  .inner-page .about-overview { padding-top: 40px; }
  .inner-page .about-story { gap: 20px; padding: 36px 22px; border-radius: 20px; }
  .inner-page .about-story h2 { font-size: 32px; }
