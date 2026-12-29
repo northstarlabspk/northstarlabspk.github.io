@@ -1152,10 +1152,11 @@ body.image-preview-open { overflow: hidden; }
 
 /* Keep navigation visible while scrolling. */
 .inner-header { background: transparent; }
-.hero-shell > .site-header, .inner-header > .site-header { position: sticky; top: 12px; z-index: 100; min-height: 0; padding: 10px 18px; border-radius: 999px; background: rgba(255,255,255,.94); box-shadow: 0 4px 18px rgba(16,24,34,.1); backdrop-filter: blur(12px); }
-.hero-shell > .site-header .brand, .inner-header > .site-header .brand { padding: 0; background: transparent; box-shadow: none; }
-.hero-shell > .site-header .brand img, .inner-header > .site-header .brand img { width: 190px; }
-.hero-shell > .site-header nav, .inner-header > .site-header nav { background: transparent; box-shadow: none; }
+.hero-shell > .site-header, .inner-header > .site-header { z-index: 100; }
+.hero-shell > .site-header.is-scrolled, .inner-header > .site-header.is-scrolled { position: sticky; top: 12px; min-height: 0; padding: 10px 18px; border-radius: 999px; background: rgba(255,255,255,.94); box-shadow: 0 4px 18px rgba(16,24,34,.1); backdrop-filter: blur(12px); }
+.hero-shell > .site-header.is-scrolled .brand, .inner-header > .site-header.is-scrolled .brand { padding: 0; background: transparent; box-shadow: none; }
+.hero-shell > .site-header.is-scrolled .brand img, .inner-header > .site-header.is-scrolled .brand img { width: 190px; }
+.hero-shell > .site-header.is-scrolled nav, .inner-header > .site-header.is-scrolled nav { background: transparent; box-shadow: none; }
 
 /* About: mission statement panel. */
 .inner-page .about-overview { padding-top: 72px; }
@@ -1171,8 +1172,8 @@ body.image-preview-open { overflow: hidden; }
 .inner-page .team-card h3 { text-align: center; }
 .inner-page .team-card .partner-links { justify-content: center; }
 @media(max-width:700px) {
- .hero-shell > .site-header, .inner-header > .site-header { top: 8px; padding: 8px 12px; border-radius: 28px; }
- .hero-shell > .site-header .brand img, .inner-header > .site-header .brand img { width: 158px; }
+ .hero-shell > .site-header.is-scrolled, .inner-header > .site-header.is-scrolled { top: 8px; padding: 8px 12px; border-radius: 28px; }
+ .hero-shell > .site-header.is-scrolled .brand img, .inner-header > .site-header.is-scrolled .brand img { width: 158px; }
  .inner-page .about-overview { padding-top: 40px; }
  .inner-page .about-story { gap: 20px; padding: 36px 22px; border-radius: 20px; }
  .inner-page .about-story h2 { font-size: 32px; }
