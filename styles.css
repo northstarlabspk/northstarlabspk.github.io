@@ -1151,7 +1151,9 @@ body.image-preview-open { overflow: hidden; }
 }
 
 /* Keep navigation visible while scrolling. */
-.inner-header { position: sticky; top: 0; z-index: 100; background: rgba(250,252,252,.94); box-shadow: 0 8px 24px rgba(16,24,34,.08); backdrop-filter: blur(12px); }
+.inner-header { position: sticky; top: 0; z-index: 100; background: transparent; box-shadow: none; backdrop-filter: none; }
+.inner-header .brand { display: inline-flex; align-items: center; padding: 10px 18px; border-radius: 999px; background: #fff; box-shadow: 0 4px 18px rgba(16,24,34,.08); }
+.inner-header .brand img { width: 190px; }
 .inner-header .site-header nav { background: #fff; box-shadow: 0 4px 18px rgba(16,24,34,.08); }
 
 /* About: mission statement panel. */
@@ -1168,6 +1170,8 @@ body.image-preview-open { overflow: hidden; }
 .inner-page .team-card h3 { text-align: center; }
 .inner-page .team-card .partner-links { justify-content: center; }
 @media(max-width:700px) {
+ .inner-header .brand { padding: 7px 12px; }
+ .inner-header .brand img { width: 158px; }
  .inner-page .about-overview { padding-top: 40px; }
  .inner-page .about-story { gap: 20px; padding: 36px 22px; border-radius: 20px; }
  .inner-page .about-story h2 { font-size: 32px; }
